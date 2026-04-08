@@ -30,9 +30,17 @@ pub enum JsError {
 }
 
 impl From<Error> for JsError {
+    #[allow(deprecated)]
     fn from(value: Error) -> Self {
         match value {
             Error::InvalidArgument => Self::InvalidArgument,
+            Error::InvalidEventId
+            | Error::InvalidOutcomes
+            | Error::InvalidBase
+            | Error::InvalidNumberOfDigits
+            | Error::InvalidNonces
+            | Error::InvalidEventDescriptor
+            | Error::InvalidAnnouncement => Self::InvalidArgument,
             Error::EventAlreadySigned => Self::EventAlreadySigned,
             Error::NotFound => Self::NotFound,
             Error::StorageFailure => Self::StorageFailure,

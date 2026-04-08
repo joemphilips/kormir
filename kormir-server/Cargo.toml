@@ -10,8 +10,8 @@ homepage = "https://github.com/bennyhodl/kormir"
 repository = "https://github.com/bennyhodl/kormir"
 
 [dependencies]
-kormir = { version = "1.0.8", features = ["nostr"] }
-ddk-messages = { version = "1.0.8", features = ["use-serde"] }
+kormir = { path = "../kormir", features = ["nostr"] }
+dlc-messages = { version = "0.8.0", features = ["use-serde"] }
 
 anyhow = "1.0"
 axum = "0.7.9"

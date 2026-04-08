@@ -1,5 +1,5 @@
 use bitcoin::secp256k1::schnorr::Signature;
-use ddk_messages::oracle_msgs::OracleEvent;
+use dlc_messages::oracle_msgs::OracleEvent;
 use diesel::prelude::*;
 use kormir::lightning::util::ser::Readable;
 use nostr::EventId;

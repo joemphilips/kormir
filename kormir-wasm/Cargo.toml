@@ -13,7 +13,7 @@ repository = "https://github.com/bennyhodl/kormir"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-kormir = { version = "1.0.8", features = ["nostr"] }
+kormir = { path = "../kormir", features = ["nostr"] }
 
 bip39 = "2.0.0"
 getrandom = { version = "0.2", features = ["js"] }

@@ -10,6 +10,18 @@ use kormir::bitcoin::secp256k1::SecretKey;
 use kormir::storage::Storage;
 use kormir::{Oracle, OracleAnnouncement, OracleAttestation, Readable, Writeable};
 
+/// Encode an OracleAnnouncement as a TLV hex string.
+///
+/// `ann.encode()` produces raw bytes without the TLV type+length prefix, but
+/// the NUT-CTF mint (`read_as_tlv`) expects the full TLV envelope. This helper
+/// uses `dlc_messages::ser_impls::write_as_tlv` to produce the correct format.
+fn encode_announcement_tlv(ann: &OracleAnnouncement) -> String {
+    let mut buf = Vec::new();
+    dlc_messages::ser_impls::write_as_tlv(ann, &mut buf)
+        .expect("TLV serialization of a valid OracleAnnouncement should not fail");
+    hex::encode(buf)
+}
+
 use crate::error::JsError;
 use crate::models::{Announcement, Attestation, EventData};
 use crate::storage::{IndexedDb, NSEC_KEY};
@@ -90,7 +102,7 @@ impl Kormir {
             .create_enum_event(event_id.clone(), outcomes, event_maturity_epoch)
             .await?;
 
-        let hex = hex::encode(ann.encode());
+        let hex = encode_announcement_tlv(&ann);
 
         log::info!("Created enum event: {hex}");
 
@@ -170,7 +182,7 @@ impl Kormir {
             )
             .await?;
 
-        let hex = hex::encode(ann.encode());
+        let hex = encode_announcement_tlv(&ann);
 
         log::info!("Created numeric event: {hex}");
 

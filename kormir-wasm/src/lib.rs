@@ -121,7 +121,9 @@ impl Kormir {
             event.id.to_hex()
         );
 
-        self.client.send_event(&event).await?;
+        if let Err(err) = self.client.send_event(&event).await {
+            log::warn!("Failed to publish announcement to Nostr relays: {err}");
+        }
 
         log::trace!("Sent event to nostr");
 
@@ -156,7 +158,9 @@ impl Kormir {
             .add_attestation_event_id(event_id, event.id.to_hex())
             .await?;
 
-        self.client.send_event(&event).await?;
+        if let Err(err) = self.client.send_event(&event).await {
+            log::warn!("Failed to publish attestation to Nostr relays: {err}");
+        }
 
         Ok(hex::encode(attestation.encode()))
     }
@@ -201,7 +205,9 @@ impl Kormir {
             event.id.to_hex()
         );
 
-        self.client.send_event(&event).await?;
+        if let Err(err) = self.client.send_event(&event).await {
+            log::warn!("Failed to publish announcement to Nostr relays: {err}");
+        }
 
         log::trace!("Sent event to nostr");
 
@@ -236,7 +242,9 @@ impl Kormir {
             .add_attestation_event_id(event_id, event.id.to_hex())
             .await?;
 
-        self.client.send_event(&event).await?;
+        if let Err(err) = self.client.send_event(&event).await {
+            log::warn!("Failed to publish attestation to Nostr relays: {err}");
+        }
 
         Ok(hex::encode(attestation.encode()))
     }

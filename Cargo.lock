@@ -1011,6 +1011,7 @@ version = "0.3.5"
 dependencies = [
  "bip39",
  "console_error_panic_hook",
+ "dlc-messages",
  "getrandom",
  "gloo-utils",
  "hex",

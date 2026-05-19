@@ -96,6 +96,8 @@ impl Kormir {
         event_id: String,
         outcomes: Vec<String>,
         event_maturity_epoch: u32,
+        title: String,
+        description: String,
     ) -> Result<String, JsError> {
         let ann = self
             .oracle
@@ -106,9 +108,13 @@ impl Kormir {
 
         log::info!("Created enum event: {hex}");
 
-        let event =
-            kormir::nostr_events::create_announcement_event(&self.oracle.nostr_keys(), &ann)
-                .map_err(|_| JsError::Nostr)?;
+        let event = kormir::nostr_events::create_announcement_event_with_metadata(
+            &self.oracle.nostr_keys(),
+            &ann,
+            Some(title.as_str()),
+            Some(description.as_str()),
+        )
+        .map_err(|_| JsError::Nostr)?;
 
         log::debug!("Created nostr event: {}", event.as_json());
 
